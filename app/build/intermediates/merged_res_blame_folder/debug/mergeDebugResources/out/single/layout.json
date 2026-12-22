@@ -1,0 +1,86 @@
+[
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/activity_main.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_inventory_model.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_inventory_model.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/dialog_model_form.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/dialog_model_form.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/dialog_reference_form.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/dialog_reference_form.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_movement.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_movement.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/dialog_gift_form.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/dialog_gift_form.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/fragment_dashboard.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/fragment_sales.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/fragment_sales.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_dashboard_brand.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_dashboard_brand.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_sale_operation.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_sale_operation.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_gift.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_gift.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/fragment_reports.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/fragment_reports.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_wireframe_model.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_wireframe_model.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/dialog_barcode_overlay.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/dialog_barcode_overlay.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/dialog_stock_adjust.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/dialog_stock_adjust.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_wireframe_config.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_wireframe_config.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/fragment_inventory.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/fragment_inventory.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/dialog_stock_entry.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/dialog_stock_entry.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_wireframe_color.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_wireframe_color.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_inventory_reference.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_inventory_reference.xml"
+    },
+    {
+        "merged": "com.mostra.exito.app-mergeDebugResources-37:/layout/item_competitor_brand.xml",
+        "source": "com.mostra.exito.app-main-40:/layout/item_competitor_brand.xml"
+    }
+]

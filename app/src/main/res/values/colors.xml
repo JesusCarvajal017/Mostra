@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neutral 2020-style clean palette -->
+    <color name="bg_screen">#F6F7F9</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="stroke_subtle">#DCE1E7</color>
+    <color name="divider_light">#E8ECEF</color>
+
+    <!-- Wireframe-inspired calm neutral stone tiles -->
+    <color name="tile_neutral">#E4DCDC</color>
+    <color name="tile_neutral_soft">#F4EEEE</color>
+    <color name="tile_neutral_badge">#D5CACA</color>
+    <color name="tile_neutral_border">#D2C7C7</color>
+
+    <!-- Restrained classic blue accent -->
+    <color name="color_primary">#2E5B88</color>
+    <color name="color_primary_dark">#224568</color>
+    <color name="color_primary_soft">#EBF1F7</color>
+    <color name="color_on_primary">#FFFFFF</color>
+
+    <!-- Text hierarchy -->
+    <color name="text_primary">#1E2328</color>
+    <color name="text_secondary">#5B6470</color>
+    <color name="text_muted">#87909B</color>
+
+    <!-- Sober semantic status colors -->
+    <color name="status_confirmed_fg">#256635</color>
+    <color name="status_confirmed_bg">#EAF4EC</color>
+    <color name="status_pending_fg">#9A5B00</color>
+    <color name="status_pending_bg">#FDF3E2</color>
+    <color name="status_cancelled_fg">#B02A24</color>
+    <color name="status_cancelled_bg">#FBECEB</color>
+
+    <!-- Barcode dark overlay scrim -->
+    <color name="scrim_barcode">#EA242424</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mostra</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_sales">Ventas</string>
+    <string name="nav_inventory">Inventario</string>
+    <string name="nav_reports">Reportes</string>
+</resources>
