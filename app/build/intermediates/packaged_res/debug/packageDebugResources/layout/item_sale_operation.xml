@@ -115,5 +115,44 @@
                 android:text="Código"
                 android:textSize="12sp" />
         </LinearLayout>
+
+        <!-- Secondary action bar for CONFIRMED (rollback) or CANCELLED (delete) -->
+        <LinearLayout
+            android:id="@+id/rowHistoryActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="end"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRollbackSale"
+                style="@style/Widget.Mostra.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="12dp"
+                android:text="Revertir venta"
+                android:textColor="@color/status_pending_fg"
+                android:textSize="12sp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteCancelled"
+                style="@style/Widget.Mostra.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="12dp"
+                android:text="Quitar"
+                android:textColor="@color/status_cancelled_fg"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

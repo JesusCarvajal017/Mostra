@@ -25,6 +25,9 @@ public final class ItemInventoryModelBinding implements ViewBinding {
   public final MaterialButton btnAddReference;
 
   @NonNull
+  public final MaterialButton btnDeleteModel;
+
+  @NonNull
   public final MaterialButton btnEditModel;
 
   @NonNull
@@ -49,13 +52,14 @@ public final class ItemInventoryModelBinding implements ViewBinding {
   public final TextView tvNoRefsForModel;
 
   private ItemInventoryModelBinding(@NonNull MaterialCardView rootView,
-      @NonNull MaterialButton btnAddReference, @NonNull MaterialButton btnEditModel,
-      @NonNull MaterialButton btnToggleModelActive, @NonNull LinearLayout containerModelReferences,
-      @NonNull TextView tvInvModelDesc, @NonNull TextView tvInvModelGifts,
-      @NonNull TextView tvInvModelName, @NonNull TextView tvInvModelTotalStock,
-      @NonNull TextView tvNoRefsForModel) {
+      @NonNull MaterialButton btnAddReference, @NonNull MaterialButton btnDeleteModel,
+      @NonNull MaterialButton btnEditModel, @NonNull MaterialButton btnToggleModelActive,
+      @NonNull LinearLayout containerModelReferences, @NonNull TextView tvInvModelDesc,
+      @NonNull TextView tvInvModelGifts, @NonNull TextView tvInvModelName,
+      @NonNull TextView tvInvModelTotalStock, @NonNull TextView tvNoRefsForModel) {
     this.rootView = rootView;
     this.btnAddReference = btnAddReference;
+    this.btnDeleteModel = btnDeleteModel;
     this.btnEditModel = btnEditModel;
     this.btnToggleModelActive = btnToggleModelActive;
     this.containerModelReferences = containerModelReferences;
@@ -96,6 +100,12 @@ public final class ItemInventoryModelBinding implements ViewBinding {
       id = R.id.btnAddReference;
       MaterialButton btnAddReference = ViewBindings.findChildViewById(rootView, id);
       if (btnAddReference == null) {
+        break missingId;
+      }
+
+      id = R.id.btnDeleteModel;
+      MaterialButton btnDeleteModel = ViewBindings.findChildViewById(rootView, id);
+      if (btnDeleteModel == null) {
         break missingId;
       }
 
@@ -148,8 +158,8 @@ public final class ItemInventoryModelBinding implements ViewBinding {
       }
 
       return new ItemInventoryModelBinding((MaterialCardView) rootView, btnAddReference,
-          btnEditModel, btnToggleModelActive, containerModelReferences, tvInvModelDesc,
-          tvInvModelGifts, tvInvModelName, tvInvModelTotalStock, tvNoRefsForModel);
+          btnDeleteModel, btnEditModel, btnToggleModelActive, containerModelReferences,
+          tvInvModelDesc, tvInvModelGifts, tvInvModelName, tvInvModelTotalStock, tvNoRefsForModel);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

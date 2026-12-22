@@ -45,6 +45,7 @@ id bottomNav
 id btnAddReference
 id btnCancelSale
 id btnChangeStoreName
+id btnCleanHistory
 id btnCloseBarcode
 id btnCompetitorMinus
 id btnConfigInfo
@@ -52,6 +53,8 @@ id btnConfirmNow
 id btnConfirmSale
 id btnCopyEan
 id btnCopyReport
+id btnDeleteCancelled
+id btnDeleteModel
 id btnEditGift
 id btnEditModel
 id btnEditStore
@@ -74,6 +77,7 @@ id btnRefBarcode
 id btnRefEdit
 id btnRefStockAdjust
 id btnRefStockIn
+id btnRollbackSale
 id btnSaveImage
 id btnShareBarcode
 id btnShareReport
@@ -87,7 +91,6 @@ id cardCompetitorBrand
 id cardInventorySummary
 id cardPending
 id cbEntryWithGift
-id cbGroupRedmi
 id chipGroupInvFilter
 id chipGroupSaleMode
 id chipInvActive
@@ -100,6 +103,7 @@ id containerBrandBreakdown
 id containerCompetitors
 id containerModelGiftChecks
 id containerModelReferences
+id containerRefGiftSection
 id containerReportDetail
 id containerVivoFlow
 id controlsDay
@@ -115,8 +119,10 @@ id etHistorySearch
 id etInventorySearch
 id etModelDesc
 id etModelName
+id etRefCameraMp
 id etRefColor
 id etRefInitialStock
+id etRefNewGiftName
 id etRefPlu
 id etRefPrice
 id etRefRam
@@ -136,6 +142,7 @@ id rgAdjustMode
 id rootBarcodeScrim
 id rowColorRoot
 id rowConfigHeader
+id rowHistoryActions
 id rowPendingActions
 id rvCompetitors
 id rvGifts
@@ -159,6 +166,7 @@ id switchGiftAvailable
 id switchGiftFormAvailable
 id switchModelActive
 id switchRefActive
+id switchRefHasGift
 id tilAdjustAmount
 id tilInitialStock
 id tileModelRoot
@@ -177,6 +185,7 @@ id tvColorPlu
 id tvColorStock
 id tvCompetitorCount
 id tvCompetitorName
+id tvConfigCamera
 id tvConfigGiftName
 id tvConfigPrice
 id tvConfigTitle
@@ -213,6 +222,7 @@ id tvPendingEmpty
 id tvPendingHint
 id tvRefCodes
 id tvRefGift
+id tvRefModelHeader
 id tvRefSpecs
 id tvRefStockBadge
 id tvReportStoreName

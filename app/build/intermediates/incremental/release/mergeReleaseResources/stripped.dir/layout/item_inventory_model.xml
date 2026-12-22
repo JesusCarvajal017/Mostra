@@ -102,12 +102,27 @@
                 style="@style/Widget.Mostra.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
+                android:layout_marginEnd="6dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minWidth="0dp"
                 android:paddingHorizontal="12dp"
                 android:text="Desactivar"
                 android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteModel"
+                style="@style/Widget.Mostra.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="12dp"
+                android:text="Eliminar"
+                android:textColor="@color/status_cancelled_fg"
+                android:textSize="12sp"
+                android:visibility="gone" />
         </LinearLayout>
 
         <View

@@ -28,7 +28,16 @@ public final class ItemSaleOperationBinding implements ViewBinding {
   public final MaterialButton btnConfirmSale;
 
   @NonNull
+  public final MaterialButton btnDeleteCancelled;
+
+  @NonNull
+  public final MaterialButton btnRollbackSale;
+
+  @NonNull
   public final MaterialButton btnShowBarcode;
+
+  @NonNull
+  public final LinearLayout rowHistoryActions;
 
   @NonNull
   public final LinearLayout rowPendingActions;
@@ -50,13 +59,18 @@ public final class ItemSaleOperationBinding implements ViewBinding {
 
   private ItemSaleOperationBinding(@NonNull MaterialCardView rootView,
       @NonNull MaterialButton btnCancelSale, @NonNull MaterialButton btnConfirmSale,
-      @NonNull MaterialButton btnShowBarcode, @NonNull LinearLayout rowPendingActions,
-      @NonNull TextView tvSaleGift, @NonNull TextView tvSaleMeta, @NonNull TextView tvSaleRef,
-      @NonNull TextView tvSaleStatus, @NonNull TextView tvSaleTitle) {
+      @NonNull MaterialButton btnDeleteCancelled, @NonNull MaterialButton btnRollbackSale,
+      @NonNull MaterialButton btnShowBarcode, @NonNull LinearLayout rowHistoryActions,
+      @NonNull LinearLayout rowPendingActions, @NonNull TextView tvSaleGift,
+      @NonNull TextView tvSaleMeta, @NonNull TextView tvSaleRef, @NonNull TextView tvSaleStatus,
+      @NonNull TextView tvSaleTitle) {
     this.rootView = rootView;
     this.btnCancelSale = btnCancelSale;
     this.btnConfirmSale = btnConfirmSale;
+    this.btnDeleteCancelled = btnDeleteCancelled;
+    this.btnRollbackSale = btnRollbackSale;
     this.btnShowBarcode = btnShowBarcode;
+    this.rowHistoryActions = rowHistoryActions;
     this.rowPendingActions = rowPendingActions;
     this.tvSaleGift = tvSaleGift;
     this.tvSaleMeta = tvSaleMeta;
@@ -104,9 +118,27 @@ public final class ItemSaleOperationBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnDeleteCancelled;
+      MaterialButton btnDeleteCancelled = ViewBindings.findChildViewById(rootView, id);
+      if (btnDeleteCancelled == null) {
+        break missingId;
+      }
+
+      id = R.id.btnRollbackSale;
+      MaterialButton btnRollbackSale = ViewBindings.findChildViewById(rootView, id);
+      if (btnRollbackSale == null) {
+        break missingId;
+      }
+
       id = R.id.btnShowBarcode;
       MaterialButton btnShowBarcode = ViewBindings.findChildViewById(rootView, id);
       if (btnShowBarcode == null) {
+        break missingId;
+      }
+
+      id = R.id.rowHistoryActions;
+      LinearLayout rowHistoryActions = ViewBindings.findChildViewById(rootView, id);
+      if (rowHistoryActions == null) {
         break missingId;
       }
 
@@ -147,8 +179,8 @@ public final class ItemSaleOperationBinding implements ViewBinding {
       }
 
       return new ItemSaleOperationBinding((MaterialCardView) rootView, btnCancelSale,
-          btnConfirmSale, btnShowBarcode, rowPendingActions, tvSaleGift, tvSaleMeta, tvSaleRef,
-          tvSaleStatus, tvSaleTitle);
+          btnConfirmSale, btnDeleteCancelled, btnRollbackSale, btnShowBarcode, rowHistoryActions,
+          rowPendingActions, tvSaleGift, tvSaleMeta, tvSaleRef, tvSaleStatus, tvSaleTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

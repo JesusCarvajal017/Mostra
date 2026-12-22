@@ -13,7 +13,6 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
-import com.google.android.material.checkbox.MaterialCheckBox;
 import com.mostra.exito.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -57,9 +56,6 @@ public final class FragmentReportsBinding implements ViewBinding {
   public final MaterialButton btnShareReport;
 
   @NonNull
-  public final MaterialCheckBox cbGroupRedmi;
-
-  @NonNull
   public final LinearLayout containerReportDetail;
 
   @NonNull
@@ -95,12 +91,12 @@ public final class FragmentReportsBinding implements ViewBinding {
       @NonNull MaterialButton btnPeriodMonth, @NonNull MaterialButton btnPeriodRange,
       @NonNull MaterialButton btnPickDay, @NonNull MaterialButton btnPrevMonth,
       @NonNull MaterialButton btnRangeEnd, @NonNull MaterialButton btnRangeStart,
-      @NonNull MaterialButton btnShareReport, @NonNull MaterialCheckBox cbGroupRedmi,
-      @NonNull LinearLayout containerReportDetail, @NonNull LinearLayout controlsDay,
-      @NonNull LinearLayout controlsMonth, @NonNull LinearLayout controlsRange,
-      @NonNull MaterialButtonToggleGroup toggleReportPeriod, @NonNull TextView tvMessagePreview,
-      @NonNull TextView tvReportStoreName, @NonNull TextView tvReportTotalLabel,
-      @NonNull TextView tvSelectedDay, @NonNull TextView tvSelectedMonth) {
+      @NonNull MaterialButton btnShareReport, @NonNull LinearLayout containerReportDetail,
+      @NonNull LinearLayout controlsDay, @NonNull LinearLayout controlsMonth,
+      @NonNull LinearLayout controlsRange, @NonNull MaterialButtonToggleGroup toggleReportPeriod,
+      @NonNull TextView tvMessagePreview, @NonNull TextView tvReportStoreName,
+      @NonNull TextView tvReportTotalLabel, @NonNull TextView tvSelectedDay,
+      @NonNull TextView tvSelectedMonth) {
     this.rootView = rootView;
     this.btnChangeStoreName = btnChangeStoreName;
     this.btnCopyReport = btnCopyReport;
@@ -113,7 +109,6 @@ public final class FragmentReportsBinding implements ViewBinding {
     this.btnRangeEnd = btnRangeEnd;
     this.btnRangeStart = btnRangeStart;
     this.btnShareReport = btnShareReport;
-    this.cbGroupRedmi = cbGroupRedmi;
     this.containerReportDetail = containerReportDetail;
     this.controlsDay = controlsDay;
     this.controlsMonth = controlsMonth;
@@ -219,12 +214,6 @@ public final class FragmentReportsBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.cbGroupRedmi;
-      MaterialCheckBox cbGroupRedmi = ViewBindings.findChildViewById(rootView, id);
-      if (cbGroupRedmi == null) {
-        break missingId;
-      }
-
       id = R.id.containerReportDetail;
       LinearLayout containerReportDetail = ViewBindings.findChildViewById(rootView, id);
       if (containerReportDetail == null) {
@@ -287,9 +276,9 @@ public final class FragmentReportsBinding implements ViewBinding {
 
       return new FragmentReportsBinding((ScrollView) rootView, btnChangeStoreName, btnCopyReport,
           btnNextMonth, btnPeriodDay, btnPeriodMonth, btnPeriodRange, btnPickDay, btnPrevMonth,
-          btnRangeEnd, btnRangeStart, btnShareReport, cbGroupRedmi, containerReportDetail,
-          controlsDay, controlsMonth, controlsRange, toggleReportPeriod, tvMessagePreview,
-          tvReportStoreName, tvReportTotalLabel, tvSelectedDay, tvSelectedMonth);
+          btnRangeEnd, btnRangeStart, btnShareReport, containerReportDetail, controlsDay,
+          controlsMonth, controlsRange, toggleReportPeriod, tvMessagePreview, tvReportStoreName,
+          tvReportTotalLabel, tvSelectedDay, tvSelectedMonth);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

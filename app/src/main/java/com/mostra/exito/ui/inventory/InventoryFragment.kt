@@ -200,13 +200,15 @@ class InventoryFragment : Fragment() {
                 onAddReference = { model -> showReferenceFormDialog(model, null) },
                 onEditModel = { summary -> showModelFormDialog(summary) },
                 onToggleModelActive = { model ->
-                    repository.setModelActive(model.id, !model.isActive)
+                    val newActive = !model.isActive
+                    repository.setModelActive(model.id, newActive)
                     Toast.makeText(
                         requireContext(),
-                        if (!model.isActive) "Modelo activado" else "Modelo desactivado",
+                        if (newActive) "Modelo activado" else "Modelo desactivado (véelo en Inactivos para eliminar)",
                         Toast.LENGTH_SHORT
                     ).show()
                 },
+                onDeleteModel = { summary -> confirmDeleteModelPermanently(summary) },
                 onStockIn = { ref -> showStockEntryDialog(ref) },
                 onStockAdjust = { ref -> showStockAdjustDialog(ref) },
                 onPreviewBarcode = { ref -> openReferenceBarcodePreview(ref) },
@@ -224,6 +226,25 @@ class InventoryFragment : Fragment() {
             saleId = -1L,
             previewOnly = true
         ).show(childFragmentManager, "barcode_preview_${ref.reference.id}")
+    }
+
+    private fun confirmDeleteModelPermanently(summary: ModelSummary) {
+        val model = summary.model
+        val refsCount = summary.references.size
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Eliminar modelo definitivamente")
+            .setMessage(
+                "¿Seguro que deseas eliminar vivo ${model.name} de forma permanente?\n\n" +
+                    "Se eliminarán $refsCount referencia(s) asociada(s) y sus movimientos de inventario. " +
+                    "El historial de ventas previas se conservará. Esta acción no se puede deshacer."
+            )
+            .setPositiveButton("Eliminar definitivamente") { _, _ ->
+                if (repository.deleteModelPermanently(model.id)) {
+                    Toast.makeText(requireContext(), "Modelo vivo ${model.name} eliminado", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
     }
 
     // =========================================================================
@@ -298,14 +319,35 @@ class InventoryFragment : Fragment() {
             }
         }
 
-        MaterialAlertDialogBuilder(requireContext())
+        val builder = MaterialAlertDialogBuilder(requireContext())
             .setTitle(if (existing == null) "Nuevo modelo vivo" else "Editar modelo")
             .setView(dlgBinding.root)
-            .setPositiveButton("Guardar") { _, _ ->
+            .setNegativeButton("Cancelar", null)
+
+        if (existing == null) {
+            builder.setPositiveButton("Guardar y agregar referencia") { _, _ ->
+                try {
+                    val chosenGiftIds = checkBoxes.filter { it.second.isChecked }.map { it.first }
+                    val newId = repository.saveModel(
+                        id = null,
+                        name = dlgBinding.etModelName.text?.toString().orEmpty(),
+                        description = dlgBinding.etModelDesc.text?.toString().orEmpty(),
+                        isActive = dlgBinding.switchModelActive.isChecked,
+                        giftIds = chosenGiftIds
+                    )
+                    val savedModel = repository.getModelById(newId)
+                    if (savedModel != null) {
+                        showReferenceFormDialog(savedModel, null)
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), e.message ?: "Error al guardar modelo", Toast.LENGTH_LONG).show()
+                }
+            }
+            builder.setNeutralButton("Solo modelo") { _, _ ->
                 try {
                     val chosenGiftIds = checkBoxes.filter { it.second.isChecked }.map { it.first }
                     repository.saveModel(
-                        id = existing?.model?.id,
+                        id = null,
                         name = dlgBinding.etModelName.text?.toString().orEmpty(),
                         description = dlgBinding.etModelDesc.text?.toString().orEmpty(),
                         isActive = dlgBinding.switchModelActive.isChecked,
@@ -316,18 +358,40 @@ class InventoryFragment : Fragment() {
                     Toast.makeText(requireContext(), e.message ?: "Error al guardar modelo", Toast.LENGTH_LONG).show()
                 }
             }
-            .setNegativeButton("Cancelar", null)
-            .show()
+        } else {
+            builder.setPositiveButton("Guardar") { _, _ ->
+                try {
+                    val chosenGiftIds = checkBoxes.filter { it.second.isChecked }.map { it.first }
+                    repository.saveModel(
+                        id = existing.model.id,
+                        name = dlgBinding.etModelName.text?.toString().orEmpty(),
+                        description = dlgBinding.etModelDesc.text?.toString().orEmpty(),
+                        isActive = dlgBinding.switchModelActive.isChecked,
+                        giftIds = chosenGiftIds
+                    )
+                    Toast.makeText(requireContext(), "Modelo guardado", Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Toast.makeText(requireContext(), e.message ?: "Error al guardar modelo", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+        builder.show()
     }
 
     private fun showReferenceFormDialog(model: PhoneModel, existing: ReferenceDetail?) {
         val dlgBinding = DialogReferenceFormBinding.inflate(layoutInflater)
+        dlgBinding.tvRefModelHeader.text = "Modelo: vivo ${model.name}"
+
         val gifts = repository.getAllGifts(onlyAvailable = false)
-        val giftNames = listOf("Sin obsequio específico") + gifts.map {
+        val giftNames = listOf("Seleccionar obsequio...") + gifts.map {
             if (it.isAvailable) it.name else "${it.name} (No disp.)"
         }
         dlgBinding.spinnerRefGift.adapter =
             ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, giftNames)
+
+        dlgBinding.switchRefHasGift.setOnCheckedChangeListener { _, isChecked ->
+            dlgBinding.containerRefGiftSection.visibility = if (isChecked) View.VISIBLE else View.GONE
+        }
 
         fun updateEanPreview(raw: String) {
             val clean = Ean8Generator.normalizePlu(raw)
@@ -352,12 +416,17 @@ class InventoryFragment : Fragment() {
             dlgBinding.etRefStorage.setText(ref.storageGb)
             dlgBinding.etRefRam.setText(ref.ramGb)
             dlgBinding.etRefColor.setText(ref.color)
+            if (!ref.mainCameraMp.isNullOrBlank()) dlgBinding.etRefCameraMp.setText(ref.mainCameraMp)
             dlgBinding.etRefPlu.setText(ref.plu)
             if (ref.priceCop != null) dlgBinding.etRefPrice.setText(ref.priceCop.toString())
             dlgBinding.tilInitialStock.visibility = View.GONE
             dlgBinding.switchRefActive.isChecked = ref.isActive
             val idx = if (ref.giftId != null) gifts.indexOfFirst { it.id == ref.giftId } else -1
-            if (idx >= 0) dlgBinding.spinnerRefGift.setSelection(idx + 1)
+            if (idx >= 0) {
+                dlgBinding.switchRefHasGift.isChecked = true
+                dlgBinding.containerRefGiftSection.visibility = View.VISIBLE
+                dlgBinding.spinnerRefGift.setSelection(idx + 1)
+            }
             updateEanPreview(ref.plu)
         } else {
             updateEanPreview("")
@@ -371,8 +440,24 @@ class InventoryFragment : Fragment() {
                     val priceText = dlgBinding.etRefPrice.text?.toString()?.trim().orEmpty()
                     val priceCop = if (priceText.isEmpty()) null else priceText.toLongOrNull()
                     val initStock = dlgBinding.etRefInitialStock.text?.toString()?.toIntOrNull() ?: 0
-                    val spinnerIdx = dlgBinding.spinnerRefGift.selectedItemPosition
-                    val selectedGiftId = if (spinnerIdx > 0) gifts[spinnerIdx - 1].id else null
+
+                    var selectedGiftId: Long? = null
+                    if (dlgBinding.switchRefHasGift.isChecked) {
+                        val newGiftName = dlgBinding.etRefNewGiftName.text?.toString()?.trim().orEmpty()
+                        if (newGiftName.isNotEmpty()) {
+                            selectedGiftId = repository.saveGift(
+                                id = null,
+                                name = newGiftName,
+                                description = "",
+                                isAvailable = true
+                            )
+                        } else {
+                            val spinnerIdx = dlgBinding.spinnerRefGift.selectedItemPosition
+                            if (spinnerIdx > 0) {
+                                selectedGiftId = gifts[spinnerIdx - 1].id
+                            }
+                        }
+                    }
 
                     repository.saveReference(
                         id = existing?.reference?.id,
@@ -380,6 +465,7 @@ class InventoryFragment : Fragment() {
                         storageGb = dlgBinding.etRefStorage.text?.toString().orEmpty(),
                         ramGb = dlgBinding.etRefRam.text?.toString().orEmpty(),
                         color = dlgBinding.etRefColor.text?.toString().orEmpty(),
+                        mainCameraMp = dlgBinding.etRefCameraMp.text?.toString(),
                         pluRaw = dlgBinding.etRefPlu.text?.toString().orEmpty(),
                         priceCop = priceCop,
                         initialStockIfNew = initStock,
@@ -531,6 +617,7 @@ class InventoryFragment : Fragment() {
         private val onAddReference: (PhoneModel) -> Unit,
         private val onEditModel: (ModelSummary) -> Unit,
         private val onToggleModelActive: (PhoneModel) -> Unit,
+        private val onDeleteModel: (ModelSummary) -> Unit,
         private val onStockIn: (ReferenceDetail) -> Unit,
         private val onStockAdjust: (ReferenceDetail) -> Unit,
         private val onPreviewBarcode: (ReferenceDetail) -> Unit,
@@ -545,6 +632,7 @@ class InventoryFragment : Fragment() {
             val btnAddRef: MaterialButton = v.findViewById(R.id.btnAddReference)
             val btnEditModel: MaterialButton = v.findViewById(R.id.btnEditModel)
             val btnToggleActive: MaterialButton = v.findViewById(R.id.btnToggleModelActive)
+            val btnDeleteModel: MaterialButton = v.findViewById(R.id.btnDeleteModel)
             val containerRefs: LinearLayout = v.findViewById(R.id.containerModelReferences)
             val tvNoRefs: TextView = v.findViewById(R.id.tvNoRefsForModel)
         }
@@ -578,9 +666,16 @@ class InventoryFragment : Fragment() {
                 holder.tvModelGifts.visibility = View.GONE
             }
 
+            holder.btnAddRef.visibility = if (model.isActive) View.VISIBLE else View.GONE
             holder.btnAddRef.setOnClickListener { onAddReference(model) }
             holder.btnEditModel.setOnClickListener { onEditModel(summary) }
             holder.btnToggleActive.setOnClickListener { onToggleModelActive(model) }
+            if (!model.isActive) {
+                holder.btnDeleteModel.visibility = View.VISIBLE
+                holder.btnDeleteModel.setOnClickListener { onDeleteModel(summary) }
+            } else {
+                holder.btnDeleteModel.visibility = View.GONE
+            }
 
             holder.containerRefs.removeAllViews()
             val refsToShow = if (onlyLowStockRefs) {
@@ -625,8 +720,9 @@ class InventoryFragment : Fragment() {
                         }
                     }
 
+                    val camStr = if (!ref.mainCameraMp.isNullOrBlank()) " · Cám: ${ref.mainCameraMp}" else ""
                     val priceStr = if (ref.priceCop != null) " · ${Formatters.formatCop(ref.priceCop)}" else ""
-                    tvCodes.text = "PLU: ${ref.plu} · EAN-8: ${Ean8Generator.formatSpaced(ref.ean8)}$priceStr"
+                    tvCodes.text = "PLU: ${ref.plu} · EAN-8: ${Ean8Generator.formatSpaced(ref.ean8)}$camStr$priceStr"
 
                     val gifts = refDetail.activeGifts
                     if (gifts.isNotEmpty()) {

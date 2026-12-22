@@ -2,7 +2,7 @@ package com.mostra.exito.domain
 
 /**
  * Generates the commercial report summary and ready-to-share messaging text
- * strictly from CONFIRMED sales operations.
+ * strictly from CONFIRMED sales operations across all brands.
  */
 object ReportFormatter {
 
@@ -12,19 +12,13 @@ object ReportFormatter {
         storeName: String,
         periodLabel: String,
         brands: List<Brand>,
-        confirmedOperations: List<SaleOperation>,
-        groupRedmiInXiaomi: Boolean = false
+        confirmedOperations: List<SaleOperation>
     ): CommercialReport {
         val validConfirmed = confirmedOperations.filter { it.status == SaleStatus.CONFIRMED }
 
         val unitsByBrand = mutableMapOf<String, Int>()
         for (op in validConfirmed) {
-            val targetBrandId = if (groupRedmiInXiaomi && op.brandId == "redmi") {
-                "xiaomi"
-            } else {
-                op.brandId
-            }
-            unitsByBrand[targetBrandId] = (unitsByBrand[targetBrandId] ?: 0) + op.quantity
+            unitsByBrand[op.brandId] = (unitsByBrand[op.brandId] ?: 0) + op.quantity
         }
 
         val vivoBrand = brands.firstOrNull { it.isPrimary || it.id == "vivo" }
@@ -40,7 +34,6 @@ object ReportFormatter {
 
         val otherBrandsList = brands
             .filter { !it.isPrimary && it.id != "vivo" }
-            .filter { !(groupRedmiInXiaomi && it.id == "redmi") }
             .sortedBy { it.sortOrder }
             .map { brand ->
                 BrandCount(

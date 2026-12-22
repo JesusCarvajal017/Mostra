@@ -37,6 +37,9 @@ public final class ItemWireframeConfigBinding implements ViewBinding {
   public final LinearLayout rowConfigHeader;
 
   @NonNull
+  public final TextView tvConfigCamera;
+
+  @NonNull
   public final TextView tvConfigGiftName;
 
   @NonNull
@@ -51,15 +54,16 @@ public final class ItemWireframeConfigBinding implements ViewBinding {
   private ItemWireframeConfigBinding(@NonNull LinearLayout rootView,
       @NonNull LinearLayout badgeConfigGift, @NonNull ImageButton btnConfigInfo,
       @NonNull ImageView ivConfigGift, @NonNull LinearLayout panelConfigInfo,
-      @NonNull LinearLayout rowConfigHeader, @NonNull TextView tvConfigGiftName,
-      @NonNull TextView tvConfigPrice, @NonNull TextView tvConfigTitle,
-      @NonNull TextView tvConfigUnits) {
+      @NonNull LinearLayout rowConfigHeader, @NonNull TextView tvConfigCamera,
+      @NonNull TextView tvConfigGiftName, @NonNull TextView tvConfigPrice,
+      @NonNull TextView tvConfigTitle, @NonNull TextView tvConfigUnits) {
     this.rootView = rootView;
     this.badgeConfigGift = badgeConfigGift;
     this.btnConfigInfo = btnConfigInfo;
     this.ivConfigGift = ivConfigGift;
     this.panelConfigInfo = panelConfigInfo;
     this.rowConfigHeader = rowConfigHeader;
+    this.tvConfigCamera = tvConfigCamera;
     this.tvConfigGiftName = tvConfigGiftName;
     this.tvConfigPrice = tvConfigPrice;
     this.tvConfigTitle = tvConfigTitle;
@@ -123,6 +127,12 @@ public final class ItemWireframeConfigBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvConfigCamera;
+      TextView tvConfigCamera = ViewBindings.findChildViewById(rootView, id);
+      if (tvConfigCamera == null) {
+        break missingId;
+      }
+
       id = R.id.tvConfigGiftName;
       TextView tvConfigGiftName = ViewBindings.findChildViewById(rootView, id);
       if (tvConfigGiftName == null) {
@@ -148,8 +158,8 @@ public final class ItemWireframeConfigBinding implements ViewBinding {
       }
 
       return new ItemWireframeConfigBinding((LinearLayout) rootView, badgeConfigGift, btnConfigInfo,
-          ivConfigGift, panelConfigInfo, rowConfigHeader, tvConfigGiftName, tvConfigPrice,
-          tvConfigTitle, tvConfigUnits);
+          ivConfigGift, panelConfigInfo, rowConfigHeader, tvConfigCamera, tvConfigGiftName,
+          tvConfigPrice, tvConfigTitle, tvConfigUnits);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

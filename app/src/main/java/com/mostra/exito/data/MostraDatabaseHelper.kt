@@ -76,6 +76,7 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
                 storage_gb TEXT NOT NULL,
                 ram_gb TEXT NOT NULL,
                 color TEXT NOT NULL,
+                main_camera_mp TEXT,
                 plu TEXT NOT NULL UNIQUE,
                 ean8 TEXT NOT NULL,
                 price_cop INTEGER,
@@ -149,7 +150,17 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        // Version 1 initial schema; future migrations handled incrementally here.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE product_references ADD COLUMN main_camera_mp TEXT")
+        }
+        if (oldVersion < 3) {
+            replaceInventoryWithRealCatalog(db, System.currentTimeMillis())
+        }
+        if (oldVersion < 4) {
+            // Clear test confirmed/cancelled/pending sales and restore exact real inventory
+            db.delete("sales_operations", null, null)
+            replaceInventoryWithRealCatalog(db, System.currentTimeMillis())
+        }
     }
 
     private fun seedInitialData(db: SQLiteDatabase) {
@@ -158,7 +169,6 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
         // Default settings
         insertSetting(db, KEY_STORE_NAME, "Éxito San Pedro")
         insertSetting(db, KEY_LOW_STOCK_THRESHOLD, "3")
-        insertSetting(db, KEY_GROUP_REDMI_IN_XIAOMI, "false")
         insertSetting(db, KEY_PROMOTER_NAME, "Promotor vivo")
 
         // All 10 brands from specification
@@ -186,34 +196,70 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
             db.insert("brands", null, cv)
         }
 
-        // Sample gifts
-        val relojId = insertGift(db, "Reloj", "Reloj inteligente promocional", true, now)
-        val audifonosId = insertGift(db, "Audífonos", "Audífonos inalámbricos", true, now)
+        seedRealVivoInventory(db, now)
+    }
 
-        // Seed the 6 vivo models from the user's wireframe so the app is ready to test right away
-        val y05Id = insertModel(db, "Y05", "Serie Y de entrada", now)
-        val y11dId = insertModel(db, "Y11D", "Serie Y", now)
-        val y31dId = insertModel(db, "Y31D", "Serie Y", now)
-        val y315gId = insertModel(db, "Y31 5G", "Serie Y conectividad 5G", now)
-        val y31s5gId = insertModel(db, "Y31S 5G", "Serie Y conectividad 5G", now)
-        val v60LiteId = insertModel(db, "V60 Lite 5G", "Serie V gama media-alta", now)
+    private fun replaceInventoryWithRealCatalog(db: SQLiteDatabase, now: Long) {
+        db.delete("inventory_movements", null, null)
+        db.delete("model_gifts", null, null)
+        db.delete("product_references", null, null)
+        db.delete("phone_models", null, null)
+        db.delete("gifts", null, null)
+        seedRealVivoInventory(db, now)
+    }
 
-        // Seed sample references matching wireframe (Y05 128 GB 4 RAM with Reloj and PLU 9031101 -> EAN-8 90311017)
-        insertSeedReference(db, y05Id, "128 GB", "4 GB", "Blanco", "9031101", 1_000_000L, 5, relojId, now)
-        insertSeedReference(db, y05Id, "128 GB", "4 GB", "Negro", "9031102", 1_000_000L, 5, relojId, now)
-        insertSeedReference(db, y05Id, "64 GB", "4 GB", "Blanco", "9031103", 850_000L, 6, null, now)
-        insertSeedReference(db, y05Id, "64 GB", "4 GB", "Negro", "9031104", 850_000L, 4, null, now)
+    private fun seedRealVivoInventory(db: SQLiteDatabase, now: Long) {
+        // Real promotional gifts
+        val watchId = insertGift(db, "Watch", "Reloj promocional", true, now)
+        val speakersId = insertGift(db, "Speakers", "Parlantes promocionales", true, now)
+        val fundaId = insertGift(db, "Funda", "Funda protectora incluida", true, now)
 
-        insertSeedReference(db, y11dId, "128 GB", "4 GB", "Negro", "9031201", 720_000L, 4, null, now)
-        insertSeedReference(db, y11dId, "128 GB", "4 GB", "Azul", "9031202", 720_000L, 2, null, now)
+        // Real vivo models
+        val y05Id = insertModel(db, "Y05", "", now)
+        val y11dId = insertModel(db, "Y11D", "", now)
+        val y31dId = insertModel(db, "Y31D", "", now)
+        val y315gId = insertModel(db, "Y31 5G", "", now)
+        val y31s5gId = insertModel(db, "Y31S 5G", "", now)
+        val v60LiteId = insertModel(db, "V60 Lite 5G", "", now)
+        val v70FeId = insertModel(db, "V70 FE 5G", "", now)
+        val v70Id = insertModel(db, "V70 5G", "", now)
 
-        insertSeedReference(db, y31dId, "256 GB", "8 GB", "Negro", "9031301", 1_199_000L, 5, audifonosId, now)
-        insertSeedReference(db, y31dId, "256 GB", "8 GB", "Verde", "9031302", 1_199_000L, 3, audifonosId, now)
+        // Real references (PLU 7 digits -> EAN-8 auto-calculated)
+        // Y05
+        insertSeedReference(db, y05Id, "128 GB", "4 GB", "Azul", null, "3840107", null, 16, null, now)
+        insertSeedReference(db, y05Id, "128 GB", "4 GB", "Negro", null, "3840108", null, 3, null, now)
+        insertSeedReference(db, y05Id, "64 GB", "4 GB", "Azul", null, "3903626", null, 4, null, now)
+        insertSeedReference(db, y05Id, "64 GB", "4 GB", "Negro", null, "3903627", null, 4, null, now)
 
-        insertSeedReference(db, y315gId, "256 GB", "8 GB", "Negro", "9031401", 1_399_000L, 4, null, now)
-        insertSeedReference(db, y31s5gId, "256 GB", "8 GB", "Plata", "9031501", 1_499_000L, 3, null, now)
-        insertSeedReference(db, v60LiteId, "256 GB", "12 GB", "Negro", "9031601", 2_199_000L, 2, relojId, now)
-        insertSeedReference(db, v60LiteId, "256 GB", "12 GB", "Dorado", "9031602", 2_199_000L, 2, relojId, now)
+        // Y11D
+        insertSeedReference(db, y11dId, "256 GB", "4 GB", "Negro", null, "3861216", null, 2, null, now)
+        insertSeedReference(db, y11dId, "256 GB", "4 GB", "Plata", null, "3861217", null, 4, null, now)
+
+        // Y31D
+        insertSeedReference(db, y31dId, "256 GB", "4 GB", "Gris", null, "3887256", null, 10, null, now)
+        insertSeedReference(db, y31dId, "256 GB", "4 GB", "Blanco", null, "3887255", null, 9, null, now)
+
+        // Y31 5G (+ Speakers)
+        insertSeedReference(db, y315gId, "256 GB", "8 GB", "Blanco", null, "3836832", null, 1, speakersId, now)
+        insertSeedReference(db, y315gId, "256 GB", "8 GB", "Negro", null, "3836833", null, 3, speakersId, now)
+
+        // Y31S 5G (+ Funda)
+        insertSeedReference(db, y31s5gId, "512 GB", "6 GB", "Negro", null, "3903628", null, 2, fundaId, now)
+
+        // V60 Lite 5G (+ Watch)
+        insertSeedReference(db, v60LiteId, "256 GB", "8 GB", "Rosado", null, "3777554", null, 4, watchId, now)
+        insertSeedReference(db, v60LiteId, "512 GB", "12 GB", "Negro", null, "3777555", null, 2, watchId, now)
+        insertSeedReference(db, v60LiteId, "512 GB", "12 GB", "Rosado", null, "3777557", null, 1, watchId, now)
+        insertSeedReference(db, v60LiteId, "256 GB", "8 GB", "Negro", null, "3777556", null, 2, watchId, now)
+
+        // V70 FE 5G (+ Watch)
+        insertSeedReference(db, v70FeId, "256 GB", "8 GB", "Lila", null, "3836820", null, 2, watchId, now)
+        insertSeedReference(db, v70FeId, "256 GB", "8 GB", "Azul", null, "3836819", null, 1, watchId, now)
+        insertSeedReference(db, v70FeId, "512 GB", "8 GB", "Azul", null, "3836821", null, 1, watchId, now)
+
+        // V70 5G (+ Watch)
+        insertSeedReference(db, v70Id, "512 GB", "12 GB", "Dorado", null, "3836823", null, 2, watchId, now)
+        insertSeedReference(db, v70Id, "512 GB", "12 GB", "Negro", null, "3836825", null, 2, watchId, now)
     }
 
     private fun insertSetting(db: SQLiteDatabase, key: String, value: String) {
@@ -258,6 +304,7 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
         storage: String,
         ram: String,
         color: String,
+        mainCameraMp: String?,
         plu: String,
         priceCop: Long?,
         initialStock: Int,
@@ -271,6 +318,7 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
             put("storage_gb", storage)
             put("ram_gb", ram)
             put("color", color)
+            if (mainCameraMp != null) put("main_camera_mp", mainCameraMp) else putNull("main_camera_mp")
             put("plu", plu)
             put("ean8", ean8)
             if (priceCop != null) put("price_cop", priceCop) else putNull("price_cop")
@@ -297,11 +345,10 @@ class MostraDatabaseHelper(context: Context) : SQLiteOpenHelper(
 
     companion object {
         const val DATABASE_NAME = "mostra_exito.db"
-        const val DATABASE_VERSION = 1
+        const val DATABASE_VERSION = 4
 
         const val KEY_STORE_NAME = "store_name"
         const val KEY_LOW_STOCK_THRESHOLD = "low_stock_threshold"
-        const val KEY_GROUP_REDMI_IN_XIAOMI = "group_redmi_in_xiaomi"
         const val KEY_PROMOTER_NAME = "promoter_name"
     }
 }

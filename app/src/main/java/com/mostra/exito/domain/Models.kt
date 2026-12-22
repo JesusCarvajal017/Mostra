@@ -42,7 +42,6 @@ data class Brand(
 data class AppSettings(
     val storeName: String = "Éxito San Pedro",
     val lowStockThreshold: Int = 3,
-    val groupRedmiInXiaomi: Boolean = false,
     val promoterName: String = "Promotor vivo"
 )
 
@@ -71,6 +70,7 @@ data class ProductReference(
     val storageGb: String,
     val ramGb: String,
     val color: String,
+    val mainCameraMp: String? = null,
     val plu: String,
     val ean8: String,
     val priceCop: Long? = null,
@@ -133,6 +133,13 @@ data class StorageRamGroup(
 
     val maxPriceCop: Long?
         get() = references.mapNotNull { it.reference.priceCop }.maxOrNull()
+
+    val mainCameraLabel: String?
+        get() = references
+            .mapNotNull { it.reference.mainCameraMp?.trim()?.takeIf { mp -> mp.isNotEmpty() } }
+            .distinct()
+            .joinToString(" / ")
+            .takeIf { it.isNotEmpty() }
 }
 
 data class ModelSummary(

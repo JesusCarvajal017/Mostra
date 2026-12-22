@@ -28,6 +28,9 @@ public final class FragmentSalesBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final MaterialButton btnCleanHistory;
+
+  @NonNull
   public final MaterialButton btnTabHistory;
 
   @NonNull
@@ -112,21 +115,23 @@ public final class FragmentSalesBinding implements ViewBinding {
   public final LinearLayout wireframeHeader;
 
   private FragmentSalesBinding(@NonNull LinearLayout rootView,
-      @NonNull MaterialButton btnTabHistory, @NonNull MaterialButton btnTabNewSale,
-      @NonNull MaterialButton btnTabPending, @NonNull ImageButton btnWireframeBack,
-      @NonNull ChipGroup chipGroupSaleMode, @NonNull Chip chipModeCompetitors,
-      @NonNull Chip chipModeVivo, @NonNull LinearLayout containerCompetitors,
-      @NonNull LinearLayout containerVivoFlow, @NonNull EditText etHistorySearch,
-      @NonNull RecyclerView rvCompetitors, @NonNull RecyclerView rvHistory,
-      @NonNull RecyclerView rvPending, @NonNull RecyclerView rvVivoFlow,
-      @NonNull LinearLayout sectionHistory, @NonNull LinearLayout sectionNewSale,
-      @NonNull LinearLayout sectionPending, @NonNull Spinner spinnerHistoryBrand,
-      @NonNull Spinner spinnerHistoryPeriod, @NonNull Spinner spinnerHistoryStatus,
-      @NonNull MaterialButtonToggleGroup toggleSalesSection, @NonNull TextView tvHistoryEmpty,
-      @NonNull TextView tvPendingEmpty, @NonNull TextView tvPendingHint,
-      @NonNull TextView tvVivoEmpty, @NonNull TextView tvWireframeSubtitle,
-      @NonNull TextView tvWireframeTitle, @NonNull LinearLayout wireframeHeader) {
+      @NonNull MaterialButton btnCleanHistory, @NonNull MaterialButton btnTabHistory,
+      @NonNull MaterialButton btnTabNewSale, @NonNull MaterialButton btnTabPending,
+      @NonNull ImageButton btnWireframeBack, @NonNull ChipGroup chipGroupSaleMode,
+      @NonNull Chip chipModeCompetitors, @NonNull Chip chipModeVivo,
+      @NonNull LinearLayout containerCompetitors, @NonNull LinearLayout containerVivoFlow,
+      @NonNull EditText etHistorySearch, @NonNull RecyclerView rvCompetitors,
+      @NonNull RecyclerView rvHistory, @NonNull RecyclerView rvPending,
+      @NonNull RecyclerView rvVivoFlow, @NonNull LinearLayout sectionHistory,
+      @NonNull LinearLayout sectionNewSale, @NonNull LinearLayout sectionPending,
+      @NonNull Spinner spinnerHistoryBrand, @NonNull Spinner spinnerHistoryPeriod,
+      @NonNull Spinner spinnerHistoryStatus, @NonNull MaterialButtonToggleGroup toggleSalesSection,
+      @NonNull TextView tvHistoryEmpty, @NonNull TextView tvPendingEmpty,
+      @NonNull TextView tvPendingHint, @NonNull TextView tvVivoEmpty,
+      @NonNull TextView tvWireframeSubtitle, @NonNull TextView tvWireframeTitle,
+      @NonNull LinearLayout wireframeHeader) {
     this.rootView = rootView;
+    this.btnCleanHistory = btnCleanHistory;
     this.btnTabHistory = btnTabHistory;
     this.btnTabNewSale = btnTabNewSale;
     this.btnTabPending = btnTabPending;
@@ -184,6 +189,12 @@ public final class FragmentSalesBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btnCleanHistory;
+      MaterialButton btnCleanHistory = ViewBindings.findChildViewById(rootView, id);
+      if (btnCleanHistory == null) {
+        break missingId;
+      }
+
       id = R.id.btnTabHistory;
       MaterialButton btnTabHistory = ViewBindings.findChildViewById(rootView, id);
       if (btnTabHistory == null) {
@@ -352,10 +363,10 @@ public final class FragmentSalesBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSalesBinding((LinearLayout) rootView, btnTabHistory, btnTabNewSale,
-          btnTabPending, btnWireframeBack, chipGroupSaleMode, chipModeCompetitors, chipModeVivo,
-          containerCompetitors, containerVivoFlow, etHistorySearch, rvCompetitors, rvHistory,
-          rvPending, rvVivoFlow, sectionHistory, sectionNewSale, sectionPending,
+      return new FragmentSalesBinding((LinearLayout) rootView, btnCleanHistory, btnTabHistory,
+          btnTabNewSale, btnTabPending, btnWireframeBack, chipGroupSaleMode, chipModeCompetitors,
+          chipModeVivo, containerCompetitors, containerVivoFlow, etHistorySearch, rvCompetitors,
+          rvHistory, rvPending, rvVivoFlow, sectionHistory, sectionNewSale, sectionPending,
           spinnerHistoryBrand, spinnerHistoryPeriod, spinnerHistoryStatus, toggleSalesSection,
           tvHistoryEmpty, tvPendingEmpty, tvPendingHint, tvVivoEmpty, tvWireframeSubtitle,
           tvWireframeTitle, wireframeHeader);

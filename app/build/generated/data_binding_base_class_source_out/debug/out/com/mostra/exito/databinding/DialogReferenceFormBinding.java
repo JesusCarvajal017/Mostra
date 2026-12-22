@@ -4,6 +4,7 @@ package com.mostra.exito.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -24,10 +25,19 @@ public final class DialogReferenceFormBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
+  public final LinearLayout containerRefGiftSection;
+
+  @NonNull
+  public final TextInputEditText etRefCameraMp;
+
+  @NonNull
   public final TextInputEditText etRefColor;
 
   @NonNull
   public final TextInputEditText etRefInitialStock;
+
+  @NonNull
+  public final TextInputEditText etRefNewGiftName;
 
   @NonNull
   public final TextInputEditText etRefPlu;
@@ -48,28 +58,42 @@ public final class DialogReferenceFormBinding implements ViewBinding {
   public final MaterialSwitch switchRefActive;
 
   @NonNull
+  public final MaterialSwitch switchRefHasGift;
+
+  @NonNull
   public final TextInputLayout tilInitialStock;
 
   @NonNull
   public final TextView tvEanPreview;
 
+  @NonNull
+  public final TextView tvRefModelHeader;
+
   private DialogReferenceFormBinding(@NonNull ScrollView rootView,
+      @NonNull LinearLayout containerRefGiftSection, @NonNull TextInputEditText etRefCameraMp,
       @NonNull TextInputEditText etRefColor, @NonNull TextInputEditText etRefInitialStock,
-      @NonNull TextInputEditText etRefPlu, @NonNull TextInputEditText etRefPrice,
-      @NonNull TextInputEditText etRefRam, @NonNull TextInputEditText etRefStorage,
-      @NonNull Spinner spinnerRefGift, @NonNull MaterialSwitch switchRefActive,
-      @NonNull TextInputLayout tilInitialStock, @NonNull TextView tvEanPreview) {
+      @NonNull TextInputEditText etRefNewGiftName, @NonNull TextInputEditText etRefPlu,
+      @NonNull TextInputEditText etRefPrice, @NonNull TextInputEditText etRefRam,
+      @NonNull TextInputEditText etRefStorage, @NonNull Spinner spinnerRefGift,
+      @NonNull MaterialSwitch switchRefActive, @NonNull MaterialSwitch switchRefHasGift,
+      @NonNull TextInputLayout tilInitialStock, @NonNull TextView tvEanPreview,
+      @NonNull TextView tvRefModelHeader) {
     this.rootView = rootView;
+    this.containerRefGiftSection = containerRefGiftSection;
+    this.etRefCameraMp = etRefCameraMp;
     this.etRefColor = etRefColor;
     this.etRefInitialStock = etRefInitialStock;
+    this.etRefNewGiftName = etRefNewGiftName;
     this.etRefPlu = etRefPlu;
     this.etRefPrice = etRefPrice;
     this.etRefRam = etRefRam;
     this.etRefStorage = etRefStorage;
     this.spinnerRefGift = spinnerRefGift;
     this.switchRefActive = switchRefActive;
+    this.switchRefHasGift = switchRefHasGift;
     this.tilInitialStock = tilInitialStock;
     this.tvEanPreview = tvEanPreview;
+    this.tvRefModelHeader = tvRefModelHeader;
   }
 
   @Override
@@ -99,6 +123,18 @@ public final class DialogReferenceFormBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.containerRefGiftSection;
+      LinearLayout containerRefGiftSection = ViewBindings.findChildViewById(rootView, id);
+      if (containerRefGiftSection == null) {
+        break missingId;
+      }
+
+      id = R.id.etRefCameraMp;
+      TextInputEditText etRefCameraMp = ViewBindings.findChildViewById(rootView, id);
+      if (etRefCameraMp == null) {
+        break missingId;
+      }
+
       id = R.id.etRefColor;
       TextInputEditText etRefColor = ViewBindings.findChildViewById(rootView, id);
       if (etRefColor == null) {
@@ -108,6 +144,12 @@ public final class DialogReferenceFormBinding implements ViewBinding {
       id = R.id.etRefInitialStock;
       TextInputEditText etRefInitialStock = ViewBindings.findChildViewById(rootView, id);
       if (etRefInitialStock == null) {
+        break missingId;
+      }
+
+      id = R.id.etRefNewGiftName;
+      TextInputEditText etRefNewGiftName = ViewBindings.findChildViewById(rootView, id);
+      if (etRefNewGiftName == null) {
         break missingId;
       }
 
@@ -147,6 +189,12 @@ public final class DialogReferenceFormBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.switchRefHasGift;
+      MaterialSwitch switchRefHasGift = ViewBindings.findChildViewById(rootView, id);
+      if (switchRefHasGift == null) {
+        break missingId;
+      }
+
       id = R.id.tilInitialStock;
       TextInputLayout tilInitialStock = ViewBindings.findChildViewById(rootView, id);
       if (tilInitialStock == null) {
@@ -159,9 +207,16 @@ public final class DialogReferenceFormBinding implements ViewBinding {
         break missingId;
       }
 
-      return new DialogReferenceFormBinding((ScrollView) rootView, etRefColor, etRefInitialStock,
-          etRefPlu, etRefPrice, etRefRam, etRefStorage, spinnerRefGift, switchRefActive,
-          tilInitialStock, tvEanPreview);
+      id = R.id.tvRefModelHeader;
+      TextView tvRefModelHeader = ViewBindings.findChildViewById(rootView, id);
+      if (tvRefModelHeader == null) {
+        break missingId;
+      }
+
+      return new DialogReferenceFormBinding((ScrollView) rootView, containerRefGiftSection,
+          etRefCameraMp, etRefColor, etRefInitialStock, etRefNewGiftName, etRefPlu, etRefPrice,
+          etRefRam, etRefStorage, spinnerRefGift, switchRefActive, switchRefHasGift,
+          tilInitialStock, tvEanPreview, tvRefModelHeader);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

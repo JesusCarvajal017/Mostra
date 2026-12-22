@@ -1,7 +1,6 @@
 package com.mostra.exito.domain
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -21,7 +20,7 @@ class ReportFormatterTest {
     )
 
     @Test
-    fun countsOnlyConfirmedSalesAndIncludesZeroBrands() {
+    fun countsOnlyConfirmedSalesAndIncludesAllBrandsSeparately() {
         val ops = listOf(
             SaleOperation(id = 1, brandId = "vivo", brandName = "vivo", modelName = "Y05", quantity = 1, status = SaleStatus.CONFIRMED),
             SaleOperation(id = 2, brandId = "vivo", brandName = "vivo", modelName = "Y05", quantity = 1, status = SaleStatus.PENDING),
@@ -35,8 +34,7 @@ class ReportFormatterTest {
             storeName = "Éxito San Pedro",
             periodLabel = "",
             brands = brands,
-            confirmedOperations = ops,
-            groupRedmiInXiaomi = false
+            confirmedOperations = ops
         )
 
         assertEquals(1, report.vivoConfirmedUnits)
@@ -51,25 +49,5 @@ class ReportFormatterTest {
         assertTrue(report.formattedMessage.contains("🔸 Redmi: 2"))
         assertTrue(report.formattedMessage.contains("🔸 TECNO: 0"))
         assertTrue(report.formattedMessage.contains("🔸 REALME: 0"))
-    }
-
-    @Test
-    fun groupsRedmiIntoXiaomiWhenToggleEnabled() {
-        val ops = listOf(
-            SaleOperation(id = 1, brandId = "xiaomi", brandName = "Xiaomi", quantity = 6, status = SaleStatus.CONFIRMED),
-            SaleOperation(id = 2, brandId = "redmi", brandName = "Redmi", quantity = 4, status = SaleStatus.CONFIRMED)
-        )
-
-        val report = ReportFormatter.buildReport(
-            storeName = "Éxito San Pedro",
-            periodLabel = "",
-            brands = brands,
-            confirmedOperations = ops,
-            groupRedmiInXiaomi = true
-        )
-
-        assertTrue(report.formattedMessage.contains("🔸 Xiaomi: 10"))
-        assertFalse(report.formattedMessage.contains("🔸 Redmi:"))
-        assertEquals(10, report.totalConfirmedUnits)
     }
 }

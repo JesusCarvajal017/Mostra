@@ -113,12 +113,6 @@ class ReportsFragment : Fragment() {
             renderReport()
         }
 
-        binding.cbGroupRedmi.setOnCheckedChangeListener { _, isChecked ->
-            if (repository.getSettings().groupRedmiInXiaomi != isChecked) {
-                repository.updateGroupRedmiInXiaomi(isChecked)
-            }
-        }
-
         binding.btnChangeStoreName.setOnClickListener { showEditStoreDialog() }
 
         binding.btnCopyReport.setOnClickListener {
@@ -145,6 +139,11 @@ class ReportsFragment : Fragment() {
         renderReport()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) renderReport()
+    }
+
     override fun onStop() {
         super.onStop()
         repository.removeChangeListener(repoListener)
@@ -164,9 +163,6 @@ class ReportsFragment : Fragment() {
     private fun renderReport() {
         val settings = repository.getSettings()
         binding.tvReportStoreName.text = "📍 ${settings.storeName}"
-        if (binding.cbGroupRedmi.isChecked != settings.groupRedmiInXiaomi) {
-            binding.cbGroupRedmi.isChecked = settings.groupRedmiInXiaomi
-        }
 
         val todayStart = Formatters.startOfDay(System.currentTimeMillis())
         val (startMillis, endMillis, periodHeaderLabel) = when (periodType) {

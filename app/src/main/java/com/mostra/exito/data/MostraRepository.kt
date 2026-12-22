@@ -40,7 +40,6 @@ class MostraRepository(context: Context) {
         return AppSettings(
             storeName = map[MostraDatabaseHelper.KEY_STORE_NAME] ?: "Éxito San Pedro",
             lowStockThreshold = map[MostraDatabaseHelper.KEY_LOW_STOCK_THRESHOLD]?.toIntOrNull() ?: 3,
-            groupRedmiInXiaomi = map[MostraDatabaseHelper.KEY_GROUP_REDMI_IN_XIAOMI]?.toBooleanStrictOrNull() ?: false,
             promoterName = map[MostraDatabaseHelper.KEY_PROMOTER_NAME] ?: "Promotor vivo"
         )
     }
@@ -53,11 +52,6 @@ class MostraRepository(context: Context) {
 
     fun updateLowStockThreshold(threshold: Int) {
         saveSetting(MostraDatabaseHelper.KEY_LOW_STOCK_THRESHOLD, threshold.coerceIn(0, 50).toString())
-        notifyChanged()
-    }
-
-    fun updateGroupRedmiInXiaomi(enabled: Boolean) {
-        saveSetting(MostraDatabaseHelper.KEY_GROUP_REDMI_IN_XIAOMI, enabled.toString())
         notifyChanged()
     }
 
@@ -308,6 +302,28 @@ class MostraRepository(context: Context) {
         notifyChanged()
     }
 
+    /**
+     * Permanently deletes a deactivated model, its references, model_gifts, and reference movements.
+     * Preserves historical sales_operations rows so commercial reports remain intact.
+     */
+    fun deleteModelPermanently(modelId: Long): Boolean {
+        val db = dbHelper.writableDatabase
+        var deleted = false
+        db.beginTransaction()
+        try {
+            val idArg = arrayOf(modelId.toString())
+            db.delete("product_references", "model_id = ?", idArg)
+            db.delete("model_gifts", "model_id = ?", idArg)
+            val rows = db.delete("phone_models", "id = ?", idArg)
+            deleted = rows > 0
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+        if (deleted) notifyChanged()
+        return deleted
+    }
+
     fun getAllModelSummaries(): List<ModelSummary> {
         val models = getVivoModels(onlyActive = false)
         val allRefs = getAllReferenceDetails(onlyActive = false)
@@ -338,7 +354,7 @@ class MostraRepository(context: Context) {
 
         val where = if (onlyActive) "WHERE r.is_active = 1 AND m.is_active = 1" else ""
         val sql = """
-            SELECT r.id, r.model_id, r.brand_id, r.storage_gb, r.ram_gb, r.color,
+            SELECT r.id, r.model_id, r.brand_id, r.storage_gb, r.ram_gb, r.color, r.main_camera_mp,
                    r.plu, r.ean8, r.price_cop, r.stock_quantity, r.gift_id, r.is_active,
                    r.external_catalog_id, r.created_at, r.updated_at,
                    m.name, m.is_active
@@ -352,8 +368,8 @@ class MostraRepository(context: Context) {
         db.rawQuery(sql, null).use { c ->
             while (c.moveToNext()) {
                 val ref = readReference(c)
-                val modelName = c.getString(15)
-                val modelActive = c.getInt(16) == 1
+                val modelName = c.getString(16)
+                val modelActive = c.getInt(17) == 1
                 list.add(
                     ReferenceDetail(
                         reference = ref,
@@ -411,6 +427,7 @@ class MostraRepository(context: Context) {
         storageGb: String,
         ramGb: String,
         color: String,
+        mainCameraMp: String?,
         pluRaw: String,
         priceCop: Long?,
         initialStockIfNew: Int,
@@ -422,8 +439,11 @@ class MostraRepository(context: Context) {
         val cleanStorage = storageGb.trim()
         val cleanRam = ramGb.trim()
         val cleanColor = color.trim()
+        val cleanCamera = mainCameraMp?.trim()?.takeIf { it.isNotEmpty() }?.let { raw ->
+            if (raw.all { it.isDigit() }) "$raw MP" else raw
+        }
         require(cleanStorage.isNotEmpty() && cleanRam.isNotEmpty() && cleanColor.isNotEmpty()) {
-            "Almacenamiento, RAM y color son obligatorios."
+            "ROM, RAM y color son obligatorios."
         }
 
         val ean8 = Ean8Generator.generateFromPlu(cleanPlu)
@@ -452,6 +472,7 @@ class MostraRepository(context: Context) {
                 put("storage_gb", cleanStorage)
                 put("ram_gb", cleanRam)
                 put("color", cleanColor)
+                if (cleanCamera != null) put("main_camera_mp", cleanCamera) else putNull("main_camera_mp")
                 put("plu", cleanPlu)
                 put("ean8", ean8)
                 if (priceCop != null) put("price_cop", priceCop) else putNull("price_cop")
@@ -708,7 +729,8 @@ class MostraRepository(context: Context) {
     }
 
     /**
-     * Cancels the most recent CONFIRMED sale today for a competitor brand (preserves history).
+     * Removes the most recent CONFIRMED sale today for a competitor brand cleanly
+     * without piling up cancelled records.
      */
     fun undoLatestCompetitorSaleToday(brandId: String): Boolean {
         val now = System.currentTimeMillis()
@@ -720,7 +742,7 @@ class MostraRepository(context: Context) {
         db.rawQuery(
             """
             SELECT id FROM sales_operations
-            WHERE brand_id = ? AND status = 'CONFIRMED' AND created_at BETWEEN ? AND ?
+            WHERE brand_id = ? AND status = 'CONFIRMED' AND created_at BETWEEN CAST(? AS INTEGER) AND CAST(? AS INTEGER)
             ORDER BY created_at DESC, id DESC
             LIMIT 1
             """.trimIndent(),
@@ -730,13 +752,146 @@ class MostraRepository(context: Context) {
         }
 
         val id = targetId ?: return false
-        val cv = ContentValues().apply {
-            put("status", SaleStatus.CANCELLED.dbValue)
-            put("cancelled_at", now)
+        val deleted = db.delete("sales_operations", "id = ?", arrayOf(id.toString()))
+        if (deleted > 0) {
+            notifyChanged()
+            return true
         }
-        db.update("sales_operations", cv, "id = ?", arrayOf(id.toString()))
-        notifyChanged()
-        return true
+        return false
+    }
+
+    /**
+     * Reverts a CONFIRMED sale (rollback):
+     * - If it is a vivo sale linked to a reference, automatically restores its stock and logs a movement.
+     * - Either returns the operation to PENDING (returnToPending = true) or removes the confirmed record completely.
+     */
+    fun rollbackConfirmedSale(saleId: Long, returnToPending: Boolean = false): Boolean {
+        val now = System.currentTimeMillis()
+        val db = dbHelper.writableDatabase
+        var reverted = false
+
+        db.beginTransaction()
+        try {
+            val op = querySaleById(db, saleId) ?: return false
+            if (op.status != SaleStatus.CONFIRMED) return false
+
+            if (op.brandId == "vivo" && op.referenceId != null) {
+                val currentStock = queryCurrentStockOrNull(db, op.referenceId)
+                if (currentStock != null) {
+                    val restoredStock = currentStock + op.quantity
+                    val rcv = ContentValues().apply {
+                        put("stock_quantity", restoredStock)
+                        put("updated_at", now)
+                    }
+                    db.update("product_references", rcv, "id = ?", arrayOf(op.referenceId.toString()))
+
+                    insertMovementInternal(
+                        db = db,
+                        referenceId = op.referenceId,
+                        type = MovementType.ADJUSTMENT,
+                        quantityDelta = op.quantity,
+                        stockAfter = restoredStock,
+                        giftNote = null,
+                        note = if (returnToPending) {
+                            "Venta #$saleId devuelta a pendiente"
+                        } else {
+                            "Rollback de venta confirmada #$saleId"
+                        },
+                        saleOperationId = if (returnToPending) saleId else null,
+                        createdAt = now
+                    )
+                }
+            }
+
+            if (returnToPending) {
+                val cv = ContentValues().apply {
+                    put("status", SaleStatus.PENDING.dbValue)
+                    putNull("confirmed_at")
+                    putNull("cancelled_at")
+                }
+                db.update("sales_operations", cv, "id = ?", arrayOf(saleId.toString()))
+            } else {
+                db.delete("sales_operations", "id = ?", arrayOf(saleId.toString()))
+            }
+
+            reverted = true
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+
+        if (reverted) notifyChanged()
+        return reverted
+    }
+
+    /**
+     * Deletes a single CANCELLED sale operation from history.
+     */
+    fun deleteCancelledSale(saleId: Long): Boolean {
+        val db = dbHelper.writableDatabase
+        val rows = db.delete(
+            "sales_operations",
+            "id = ? AND status = ?",
+            arrayOf(saleId.toString(), SaleStatus.CANCELLED.dbValue)
+        )
+        if (rows > 0) {
+            notifyChanged()
+            return true
+        }
+        return false
+    }
+
+    /**
+     * Removes all CANCELLED operations from history.
+     */
+    fun clearAllCancelledSales(): Int {
+        val db = dbHelper.writableDatabase
+        val rows = db.delete("sales_operations", "status = ?", arrayOf(SaleStatus.CANCELLED.dbValue))
+        if (rows > 0) notifyChanged()
+        return rows
+    }
+
+    /**
+     * Rolls back all CONFIRMED vivo sales for today (restoring stock) and removes them.
+     */
+    fun rollbackTodayConfirmedVivoSales(): Int {
+        val now = System.currentTimeMillis()
+        val todayVivoConfirmed = getSalesHistory(
+            brandId = "vivo",
+            status = SaleStatus.CONFIRMED,
+            startMillis = Formatters.startOfDay(now),
+            endMillis = Formatters.endOfDay(now)
+        )
+        var count = 0
+        for (op in todayVivoConfirmed) {
+            if (rollbackConfirmedSale(op.id, returnToPending = false)) {
+                count++
+            }
+        }
+        return count
+    }
+
+    /**
+     * Clears today's CONFIRMED and CANCELLED operations, restoring vivo stock for any confirmed vivo sales.
+     */
+    fun clearTodayConfirmedAndCancelled(): Int {
+        val now = System.currentTimeMillis()
+        val start = Formatters.startOfDay(now)
+        val end = Formatters.endOfDay(now)
+        val todayOps = getSalesHistory(startMillis = start, endMillis = end)
+        var count = 0
+        for (op in todayOps) {
+            when (op.status) {
+                SaleStatus.CONFIRMED -> {
+                    if (rollbackConfirmedSale(op.id, returnToPending = false)) count++
+                }
+                SaleStatus.CANCELLED -> {
+                    if (deleteCancelledSale(op.id)) count++
+                }
+                SaleStatus.PENDING -> Unit
+            }
+        }
+        return count
     }
 
     /**
@@ -853,7 +1008,7 @@ class MostraRepository(context: Context) {
             args.add(status.dbValue)
         }
         if (startMillis != null && endMillis != null) {
-            conditions.add("created_at BETWEEN ? AND ?")
+            conditions.add("created_at BETWEEN CAST(? AS INTEGER) AND CAST(? AS INTEGER)")
             args.add(startMillis.toString())
             args.add(endMillis.toString())
         }
@@ -932,7 +1087,8 @@ class MostraRepository(context: Context) {
     ): CommercialReport {
         val settings = getSettings()
         val brands = getAllBrands()
-        // Query confirmed sales using confirmed_at (fallback created_at) within the period
+        // Use CAST(? AS INTEGER) because SQLite COALESCE(...) has NONE affinity
+        // and Android rawQuery binds selectionArgs as TEXT.
         val db = dbHelper.readableDatabase
         val confirmedOps = mutableListOf<SaleOperation>()
         db.rawQuery(
@@ -941,7 +1097,8 @@ class MostraRepository(context: Context) {
                    quantity, price_cop, plu, ean8, gifts_delivered, status, promoter_id,
                    created_at, confirmed_at, cancelled_at
             FROM sales_operations
-            WHERE status = 'CONFIRMED' AND COALESCE(confirmed_at, created_at) BETWEEN ? AND ?
+            WHERE status = 'CONFIRMED'
+              AND COALESCE(confirmed_at, created_at) BETWEEN CAST(? AS INTEGER) AND CAST(? AS INTEGER)
             ORDER BY COALESCE(confirmed_at, created_at) DESC
             """.trimIndent(),
             arrayOf(startMillis.toString(), endMillis.toString())
@@ -955,8 +1112,7 @@ class MostraRepository(context: Context) {
             storeName = settings.storeName,
             periodLabel = periodLabel,
             brands = brands,
-            confirmedOperations = confirmedOps,
-            groupRedmiInXiaomi = settings.groupRedmiInXiaomi
+            confirmedOperations = confirmedOps
         )
     }
 
@@ -965,13 +1121,18 @@ class MostraRepository(context: Context) {
     // -------------------------------------------------------------------------
 
     private fun queryCurrentStock(db: android.database.sqlite.SQLiteDatabase, referenceId: Long): Int {
+        return queryCurrentStockOrNull(db, referenceId)
+            ?: throw IllegalArgumentException("Referencia #$referenceId no encontrada.")
+    }
+
+    private fun queryCurrentStockOrNull(db: android.database.sqlite.SQLiteDatabase, referenceId: Long): Int? {
         db.rawQuery(
             "SELECT stock_quantity FROM product_references WHERE id = ?",
             arrayOf(referenceId.toString())
         ).use { c ->
             if (c.moveToFirst()) return c.getInt(0)
         }
-        throw IllegalArgumentException("Referencia #$referenceId no encontrada.")
+        return null
     }
 
     private fun insertMovementInternal(
@@ -1022,15 +1183,16 @@ class MostraRepository(context: Context) {
             storageGb = c.getString(3),
             ramGb = c.getString(4),
             color = c.getString(5),
-            plu = c.getString(6),
-            ean8 = c.getString(7),
-            priceCop = c.getLongOrNull(8),
-            stockQuantity = c.getInt(9),
-            giftId = c.getLongOrNull(10),
-            isActive = c.getInt(11) == 1,
-            externalCatalogId = c.getStringOrNull(12),
-            createdAt = c.getLong(13),
-            updatedAt = c.getLong(14)
+            mainCameraMp = c.getStringOrNull(6),
+            plu = c.getString(7),
+            ean8 = c.getString(8),
+            priceCop = c.getLongOrNull(9),
+            stockQuantity = c.getInt(10),
+            giftId = c.getLongOrNull(11),
+            isActive = c.getInt(12) == 1,
+            externalCatalogId = c.getStringOrNull(13),
+            createdAt = c.getLong(14),
+            updatedAt = c.getLong(15)
         )
     }
 

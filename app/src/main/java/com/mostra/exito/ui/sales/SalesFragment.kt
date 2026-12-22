@@ -80,6 +80,7 @@ class SalesFragment : Fragment() {
         binding.rvCompetitors.layoutManager = GridLayoutManager(requireContext(), 2)
 
         binding.btnWireframeBack.setOnClickListener { handleBackNavigation() }
+        binding.btnCleanHistory.setOnClickListener { showCleanHistoryDialog() }
 
         updateSectionVisibility()
         refreshCurrentView()
@@ -388,6 +389,8 @@ class SalesFragment : Fragment() {
                 onConfirm = { op -> handleConfirmSale(op) },
                 onCancel = { op -> handleCancelSale(op) },
                 onShowBarcode = { op -> openBarcodeForSale(op) },
+                onRollback = { op -> handleRollbackConfirmedSale(op) },
+                onDeleteCancelled = { op -> handleDeleteCancelledSale(op) },
                 onClickDetail = { op -> showSaleDetailDialog(op) }
             )
         }
@@ -477,9 +480,117 @@ class SalesFragment : Fragment() {
                 onConfirm = { op -> handleConfirmSale(op) },
                 onCancel = { op -> handleCancelSale(op) },
                 onShowBarcode = { op -> openBarcodeForSale(op) },
+                onRollback = { op -> handleRollbackConfirmedSale(op) },
+                onDeleteCancelled = { op -> handleDeleteCancelledSale(op) },
                 onClickDetail = { op -> showSaleDetailDialog(op) }
             )
         }
+    }
+
+    private fun handleRollbackConfirmedSale(op: SaleOperation) {
+        if (op.brandId == "vivo") {
+            val detailText = buildString {
+                append("¿Deseas revertir la venta confirmada #${op.id}")
+                if (!op.modelName.isNullOrBlank()) append(" (vivo ${op.modelName}")
+                if (!op.referenceLabel.isNullOrBlank()) append(" · ${op.referenceLabel}")
+                if (!op.modelName.isNullOrBlank()) append(")")
+                append("?\n\nSe devolverá +${op.quantity} unidad al inventario de vivo automáticamente.")
+            }
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Revertir venta confirmada")
+                .setMessage(detailText)
+                .setPositiveButton("Revertir y quitar") { _, _ ->
+                    if (repository.rollbackConfirmedSale(op.id, returnToPending = false)) {
+                        Toast.makeText(
+                            requireContext(),
+                            "Venta revertida · +${op.quantity} und. devuelta al inventario",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+                .setNeutralButton("Volver a Pendiente") { _, _ ->
+                    if (repository.rollbackConfirmedSale(op.id, returnToPending = true)) {
+                        Toast.makeText(
+                            requireContext(),
+                            "Devuelta a Pendientes · +${op.quantity} und. restaurada",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
+        } else {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Quitar venta confirmada")
+                .setMessage("¿Quitar esta venta confirmada de ${op.brandName} (#${op.id})?")
+                .setPositiveButton("Quitar") { _, _ ->
+                    if (repository.rollbackConfirmedSale(op.id, returnToPending = false)) {
+                        Toast.makeText(requireContext(), "Venta de ${op.brandName} eliminada", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
+        }
+    }
+
+    private fun handleDeleteCancelledSale(op: SaleOperation) {
+        if (repository.deleteCancelledSale(op.id)) {
+            Toast.makeText(requireContext(), "Operación cancelada eliminada", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun showCleanHistoryDialog() {
+        val options = arrayOf(
+            "Limpiar solo canceladas",
+            "Revertir confirmadas de vivo de hoy (devuelve stock)",
+            "Limpiar confirmadas y canceladas de hoy (devuelve stock vivo)"
+        )
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Limpiar historial")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> {
+                        val removed = repository.clearAllCancelledSales()
+                        Toast.makeText(
+                            requireContext(),
+                            if (removed > 0) "$removed cancelada(s) eliminada(s)" else "No hay canceladas para limpiar",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                    1 -> {
+                        MaterialAlertDialogBuilder(requireContext())
+                            .setTitle("Revertir confirmadas de vivo de hoy")
+                            .setMessage("Se devolverá al inventario cada unidad de vivo confirmada hoy y se limpiarán esas confirmaciones.")
+                            .setPositiveButton("Sí, revertir") { _, _ ->
+                                val count = repository.rollbackTodayConfirmedVivoSales()
+                                Toast.makeText(
+                                    requireContext(),
+                                    if (count > 0) "$count venta(s) de vivo revertida(s) con stock devuelto" else "No hay ventas de vivo confirmadas hoy",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                            .setNegativeButton("Cancelar", null)
+                            .show()
+                    }
+                    2 -> {
+                        MaterialAlertDialogBuilder(requireContext())
+                            .setTitle("Limpiar confirmadas y canceladas de hoy")
+                            .setMessage("Se limpiarán las ventas confirmadas y canceladas de hoy y se devolverá el stock de vivo.")
+                            .setPositiveButton("Sí, limpiar") { _, _ ->
+                                val count = repository.clearTodayConfirmedAndCancelled()
+                                Toast.makeText(
+                                    requireContext(),
+                                    if (count > 0) "Historial de hoy limpiado ($count registros)" else "No hay registros confirmados o cancelados hoy",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                            .setNegativeButton("Cancelar", null)
+                            .show()
+                    }
+                }
+            }
+            .setNegativeButton("Cerrar", null)
+            .show()
     }
 
     private fun openBarcodeForSale(op: SaleOperation) {
@@ -577,6 +688,7 @@ class SalesFragment : Fragment() {
             val badgeGift: View = v.findViewById(R.id.badgeConfigGift)
             val tvGiftName: TextView = v.findViewById(R.id.tvConfigGiftName)
             val tvUnits: TextView = v.findViewById(R.id.tvConfigUnits)
+            val tvCamera: TextView = v.findViewById(R.id.tvConfigCamera)
             val tvPrice: TextView = v.findViewById(R.id.tvConfigPrice)
         }
 
@@ -604,6 +716,13 @@ class SalesFragment : Fragment() {
             }
 
             holder.tvUnits.text = "• Unidades existentes: ${group.totalStock}"
+            val cameraLabel = group.mainCameraLabel
+            if (!cameraLabel.isNullOrBlank()) {
+                holder.tvCamera.visibility = View.VISIBLE
+                holder.tvCamera.text = "• Cámara principal: $cameraLabel"
+            } else {
+                holder.tvCamera.visibility = View.GONE
+            }
             holder.tvPrice.text = "• Precio: ${Formatters.formatPriceRange(group.minPriceCop, group.maxPriceCop)}"
 
             holder.rowHeader.setOnClickListener { onSelectConfig(group) }
@@ -681,6 +800,8 @@ class SalesFragment : Fragment() {
         private val onConfirm: (SaleOperation) -> Unit,
         private val onCancel: (SaleOperation) -> Unit,
         private val onShowBarcode: (SaleOperation) -> Unit,
+        private val onRollback: (SaleOperation) -> Unit,
+        private val onDeleteCancelled: (SaleOperation) -> Unit,
         private val onClickDetail: (SaleOperation) -> Unit
     ) : RecyclerView.Adapter<SalesOperationsAdapter.VH>() {
 
@@ -694,6 +815,9 @@ class SalesFragment : Fragment() {
             val btnConfirm: MaterialButton = v.findViewById(R.id.btnConfirmSale)
             val btnCancel: MaterialButton = v.findViewById(R.id.btnCancelSale)
             val btnBarcode: MaterialButton = v.findViewById(R.id.btnShowBarcode)
+            val rowHistoryActions: View = v.findViewById(R.id.rowHistoryActions)
+            val btnRollback: MaterialButton = v.findViewById(R.id.btnRollbackSale)
+            val btnDeleteCancelled: MaterialButton = v.findViewById(R.id.btnDeleteCancelled)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -750,6 +874,7 @@ class SalesFragment : Fragment() {
 
             if (showPendingActions && op.status == SaleStatus.PENDING) {
                 holder.rowActions.visibility = View.VISIBLE
+                holder.rowHistoryActions.visibility = View.GONE
                 holder.btnConfirm.setOnClickListener { onConfirm(op) }
                 holder.btnCancel.setOnClickListener { onCancel(op) }
                 if (!op.ean8.isNullOrBlank()) {
@@ -758,8 +883,22 @@ class SalesFragment : Fragment() {
                 } else {
                     holder.btnBarcode.visibility = View.GONE
                 }
+            } else if (op.status == SaleStatus.CONFIRMED) {
+                holder.rowActions.visibility = View.GONE
+                holder.rowHistoryActions.visibility = View.VISIBLE
+                holder.btnRollback.visibility = View.VISIBLE
+                holder.btnDeleteCancelled.visibility = View.GONE
+                holder.btnRollback.text = if (op.brandId == "vivo") "Revertir y devolver stock" else "Quitar venta"
+                holder.btnRollback.setOnClickListener { onRollback(op) }
+            } else if (op.status == SaleStatus.CANCELLED) {
+                holder.rowActions.visibility = View.GONE
+                holder.rowHistoryActions.visibility = View.VISIBLE
+                holder.btnRollback.visibility = View.GONE
+                holder.btnDeleteCancelled.visibility = View.VISIBLE
+                holder.btnDeleteCancelled.setOnClickListener { onDeleteCancelled(op) }
             } else {
                 holder.rowActions.visibility = View.GONE
+                holder.rowHistoryActions.visibility = View.GONE
             }
 
             holder.itemView.setOnClickListener { onClickDetail(op) }

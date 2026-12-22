@@ -1,166 +1,170 @@
 [
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_reports.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_reports.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_wireframe_model.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_wireframe_model.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_info.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_info.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_bg_tile_neutral.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\bg_tile_neutral.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_wireframe_config.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_wireframe_config.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_fragment_inventory.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\fragment_inventory.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_sales.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_sales.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_dialog_model_form.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\dialog_model_form.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_inventory.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_inventory.xml"
+    },
+    {
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_dialog_reference_form.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\dialog_reference_form.xml"
     },
     {
         "merged": "com.mostra.exito.app-debug-38:/layout_item_inventory_model.xml.flat",
         "source": "com.mostra.exito.app-main-40:/layout/item_inventory_model.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_movement.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_movement.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_competitor_brand.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_competitor_brand.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_fragment_dashboard.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\fragment_dashboard.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_add.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_add.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_share.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_share.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_dialog_barcode_overlay.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/dialog_barcode_overlay.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_info.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_info.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_fragment_inventory.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/fragment_inventory.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\xml_file_paths.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\xml\\file_paths.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_wireframe_model.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_wireframe_model.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_dialog_barcode_overlay.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\dialog_barcode_overlay.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_wireframe_color.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_wireframe_color.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_copy.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_copy.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_bg_tile_soft.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/bg_tile_soft.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_competitor_brand.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_competitor_brand.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_bg_tile_neutral.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/bg_tile_neutral.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_gift.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_gift.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_movement.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_movement.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_dashboard_brand.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_dashboard_brand.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_back.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_back.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_gift.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_gift.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_dialog_stock_entry.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/dialog_stock_entry.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_add.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_add.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_bg_circle_back.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/bg_circle_back.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_bg_pill.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/bg_pill.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_inventory_reference.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_inventory_reference.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_dialog_stock_adjust.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/dialog_stock_adjust.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_edit.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_edit.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_fragment_sales.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/fragment_sales.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_bg_tile_soft.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\bg_tile_soft.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_edit.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_edit.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_reports.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_reports.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_home.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_home.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_fragment_dashboard.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/fragment_dashboard.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_sales.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_sales.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_inventory_reference.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_inventory_reference.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_sale_operation.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_sale_operation.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_sale_operation.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_sale_operation.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_dialog_stock_adjust.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\dialog_stock_adjust.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_launcher_foreground.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_home.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_home.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_inventory.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_inventory.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_bg_pill.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\bg_pill.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/menu_bottom_nav_menu.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/menu/bottom_nav_menu.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_bg_circle_back.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\bg_circle_back.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_gift.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_gift.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_dialog_stock_entry.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\dialog_stock_entry.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_fragment_reports.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/fragment_reports.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_fragment_reports.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\fragment_reports.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_gift.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_gift.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_inventory_model.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_inventory_model.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_item_dashboard_brand.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/item_dashboard_brand.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_fragment_sales.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\fragment_sales.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_dialog_gift_form.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/dialog_gift_form.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\menu_bottom_nav_menu.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\menu\\bottom_nav_menu.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_dialog_model_form.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/dialog_model_form.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_wireframe_config.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_wireframe_config.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/xml_file_paths.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/xml/file_paths.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\mipmap-anydpi-v26\\ic_launcher.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_dialog_reference_form.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/dialog_reference_form.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\drawable_ic_back.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\drawable\\ic_back.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/layout_activity_main.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/layout/activity_main.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_dialog_gift_form.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\dialog_gift_form.xml"
     },
     {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_copy.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_copy.xml"
-    },
-    {
-        "merged": "com.mostra.exito.app-debug-38:/drawable_ic_share.xml.flat",
-        "source": "com.mostra.exito.app-main-40:/drawable/ic_share.xml"
+        "merged": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-debug-38:\\layout_item_wireframe_color.xml.flat",
+        "source": "C:\\Users\\olpie\\.gradle\\daemon\\8.10.2\\com.mostra.exito.app-main-40:\\layout\\item_wireframe_color.xml"
     }
 ]

@@ -16,10 +16,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var repository: MostraRepository
 
-    private val dashboardFragment = DashboardFragment()
-    private val salesFragment = SalesFragment()
-    private val inventoryFragment = InventoryFragment()
-    private val reportsFragment = ReportsFragment()
+    private lateinit var dashboardFragment: DashboardFragment
+    private lateinit var salesFragment: SalesFragment
+    private lateinit var inventoryFragment: InventoryFragment
+    private lateinit var reportsFragment: ReportsFragment
 
     private var activeTabId: Int = R.id.nav_home
 
@@ -35,12 +35,23 @@ class MainActivity : AppCompatActivity() {
         repository = (application as MostraApp).repository
 
         if (savedInstanceState == null) {
+            dashboardFragment = DashboardFragment()
+            salesFragment = SalesFragment()
+            inventoryFragment = InventoryFragment()
+            reportsFragment = ReportsFragment()
+
             supportFragmentManager.beginTransaction()
                 .add(R.id.fragmentContainer, reportsFragment, TAG_REPORTS).hide(reportsFragment)
                 .add(R.id.fragmentContainer, inventoryFragment, TAG_INVENTORY).hide(inventoryFragment)
                 .add(R.id.fragmentContainer, salesFragment, TAG_SALES).hide(salesFragment)
                 .add(R.id.fragmentContainer, dashboardFragment, TAG_HOME)
                 .commit()
+        } else {
+            dashboardFragment = supportFragmentManager.findFragmentByTag(TAG_HOME) as? DashboardFragment ?: DashboardFragment()
+            salesFragment = supportFragmentManager.findFragmentByTag(TAG_SALES) as? SalesFragment ?: SalesFragment()
+            inventoryFragment = supportFragmentManager.findFragmentByTag(TAG_INVENTORY) as? InventoryFragment ?: InventoryFragment()
+            reportsFragment = supportFragmentManager.findFragmentByTag(TAG_REPORTS) as? ReportsFragment ?: ReportsFragment()
+            activeTabId = savedInstanceState.getInt(KEY_ACTIVE_TAB, R.id.nav_home)
         }
 
         binding.bottomNav.setOnItemSelectedListener { item ->
@@ -132,7 +143,13 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.selectedItemId = R.id.nav_reports
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_ACTIVE_TAB, activeTabId)
+    }
+
     companion object {
+        private const val KEY_ACTIVE_TAB = "active_tab"
         private const val TAG_HOME = "tab_home"
         private const val TAG_SALES = "tab_sales"
         private const val TAG_INVENTORY = "tab_inventory"
